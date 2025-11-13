@@ -1,28 +1,11 @@
 pipeline {
-    agent any
+    agent { docker { image 'python:3.14.0-alpine3.22' } }
 
     stages {
-        stage('Hello') {
+        stage('Test Docker') {
             steps {
-                echo 'Hello from Jenkinsfile!'
-            }
-        }
-
-        stage('Build') {
-            steps {
-                echo 'Building project…'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                echo 'Running tests…'
-            }
-        }
-
-        stage('Deploy') {
-            steps {
-                echo 'Deploying…'
+                sh 'python --version'
+                sh 'echo Pipeline dans Docker OK'
             }
         }
     }
