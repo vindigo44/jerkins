@@ -1,6 +1,6 @@
 pipeline {
 
-    // Agent global
+    // Agent global pour le pipeline
     agent {
         docker { image 'python:3.14.0-alpine3.22' }
     }
@@ -38,7 +38,7 @@ pipeline {
         stage('Environment Demo') {
             environment {
                 APP_NAME = "DemoJenkins"
-                STAGE_OWNER = "Thushan"
+                STAGE_OWNER = "THUSHAN"
             }
             steps {
                 echo "Application : ${APP_NAME}"
@@ -47,29 +47,22 @@ pipeline {
             }
         }
 
-
-                stage('Environment Demo') {
-            environment {
-                APP_NAME = "DemoJenkins"
-                STAGE_OWNER = "KingBME"
-            }
-            steps {
-                echo "Application : ${APP_NAME}"
-                echo "Owner : ${STAGE_OWNER}"
-                sh "echo Running environment demo for ${APP_NAME} by ${STAGE_OWNER}"
-            }
-        }
-
+        /* ---- Stage Generate Test Report (Étape 6 du TP) ---- */
         stage('Generate Test Report') {
             steps {
                 echo "Génération du rapport de test…"
+
+                // Génération d’un fichier de rapport
                 sh '''
                     echo "All tests passed successfully" > test-report.txt
                     echo "Generated on: $(date)" >> test-report.txt
                 '''
+
+                // Archivage du fichier comme artifact
                 archiveArtifacts artifacts: 'test-report.txt', fingerprint: true
             }
         }
+
     } // fin stages
 
 } // fin pipeline
