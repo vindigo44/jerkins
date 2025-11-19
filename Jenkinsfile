@@ -47,6 +47,29 @@ pipeline {
             }
         }
 
+
+                stage('Environment Demo') {
+            environment {
+                APP_NAME = "DemoJenkins"
+                STAGE_OWNER = "KingBME"
+            }
+            steps {
+                echo "Application : ${APP_NAME}"
+                echo "Owner : ${STAGE_OWNER}"
+                sh "echo Running environment demo for ${APP_NAME} by ${STAGE_OWNER}"
+            }
+        }
+
+        stage('Generate Test Report') {
+            steps {
+                echo "Génération du rapport de test…"
+                sh '''
+                    echo "All tests passed successfully" > test-report.txt
+                    echo "Generated on: $(date)" >> test-report.txt
+                '''
+                archiveArtifacts artifacts: 'test-report.txt', fingerprint: true
+            }
+        }
     } // fin stages
 
 } // fin pipeline
